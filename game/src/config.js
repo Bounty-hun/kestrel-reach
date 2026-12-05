@@ -44,14 +44,14 @@ export const STATION = { name: 'Solace', x: 140, y: 600, radius: 30, refuelRadiu
  * refuels the ship. Nyx is the rare one: a little of both.
  */
 export const PLANETS = [
-  { name: 'Vireo', kind: 'terran', x: 300, y: 200, radius: 34, ore: 14, data: 0, colour: '#5fbf6a', dark: '#2c6b34', accent: '#9be28a' },
-  { name: 'Cindral', kind: 'volcanic', x: 520, y: 150, radius: 28, ore: 18, data: 0, colour: '#e2603a', dark: '#7e2a16', accent: '#ffb347' },
-  { name: 'Thessaly', kind: 'ocean', x: 760, y: 180, radius: 36, ore: 0, data: 12, colour: '#3f8fd2', dark: '#1c4e7d', accent: '#8fd0ff' },
-  { name: 'Karga', kind: 'gas giant', x: 1010, y: 350, radius: 48, ore: 0, data: 6, colour: '#d9a45b', dark: '#8a5f22', accent: '#f2d492', ring: true, refuel: true },
-  { name: 'Myrrh', kind: 'ice', x: 1080, y: 520, radius: 30, ore: 0, data: 14, colour: '#a8d8e8', dark: '#5d8ba0', accent: '#e8f6ff' },
-  { name: 'Ostrum', kind: 'desert', x: 820, y: 540, radius: 32, ore: 12, data: 0, colour: '#c9a25e', dark: '#7d5f2c', accent: '#ecd9a0' },
-  { name: 'Pell', kind: 'jungle', x: 480, y: 520, radius: 30, ore: 0, data: 16, colour: '#3fae8c', dark: '#1d6b52', accent: '#8fe8c8' },
-  { name: 'Nyx', kind: 'dark', x: 250, y: 430, radius: 26, ore: 10, data: 10, colour: '#8a6fc0', dark: '#3d2c66', accent: '#c9aef2', ring: true },
+  { name: 'Vireo', kind: 'terran', terrain: 'continents', x: 300, y: 200, radius: 34, ore: 14, data: 0, colour: '#5fbf6a', dark: '#2c6b34', accent: '#9be28a', atmos: '#7fd4a0', discovery: 'River deltas braid green across a temperate coast.' },
+  { name: 'Cindral', kind: 'volcanic', terrain: 'lava', x: 520, y: 150, radius: 28, ore: 18, data: 0, colour: '#e2603a', dark: '#7e2a16', accent: '#ffb347', atmos: '#ff9a5c', discovery: 'Fresh lava cuts the basalt; heat the archive has never seen.' },
+  { name: 'Thessaly', kind: 'ocean', terrain: 'ocean', x: 760, y: 180, radius: 36, ore: 0, data: 12, colour: '#3f8fd2', dark: '#1c4e7d', accent: '#8fd0ff', atmos: '#8fd0ff', discovery: 'A world ocean under thin polar ice; the deep returns sing back.' },
+  { name: 'Karga', kind: 'gas giant', terrain: 'bands', x: 1010, y: 350, radius: 48, ore: 0, data: 6, colour: '#d9a45b', dark: '#8a5f22', accent: '#f2d492', ring: true, refuel: true, atmos: '#f2d492', discovery: 'Storms wider than worlds turn below; its clouds refill the tanks.' },
+  { name: 'Myrrh', kind: 'ice', terrain: 'ice', x: 1080, y: 520, radius: 30, ore: 0, data: 14, colour: '#a8d8e8', dark: '#5d8ba0', accent: '#e8f6ff', atmos: '#cfeeff', discovery: 'Frozen methane seas crack blue in the starlight.' },
+  { name: 'Ostrum', kind: 'desert', terrain: 'dunes', x: 820, y: 540, radius: 32, ore: 12, data: 0, colour: '#c9a25e', dark: '#7d5f2c', accent: '#ecd9a0', atmos: '#e8c98a', discovery: 'Dune seas march under two pale moons; ruins glint in the sand.' },
+  { name: 'Pell', kind: 'jungle', terrain: 'canopy', x: 480, y: 520, radius: 30, ore: 0, data: 16, colour: '#3fae8c', dark: '#1d6b52', accent: '#8fe8c8', atmos: '#8fe8c8', discovery: 'A canopy world, green to the horizon; the jungle hums on every band.' },
+  { name: 'Nyx', kind: 'dark', terrain: 'wisps', x: 250, y: 430, radius: 26, ore: 10, data: 10, colour: '#8a6fc0', dark: '#3d2c66', accent: '#c9aef2', ring: true, atmos: '#c9aef2', discovery: 'The rare dark world, wreathed in violet wisps; ore and data in one quiet find.' },
 ];
 
 /** What a tonne of ore and a survey reading are worth, in credits. */
@@ -92,6 +92,15 @@ export const PALETTE = {
   hull: '#6fd3e8',
   scanRing: '#8fe8c8',
   waypoint: '#ffd166',
+  logResource: '#f2c94c',
+  logDiscovery: '#7ed491',
+  logDamage: '#ff6b5e',
+  logWarning: '#ffb347',
+  logInfo: '#9fb0c8',
+  toastPanel: 'rgba(12, 22, 44, 0.88)',
+  toastGold: '#f2c94c',
+  objective: '#8fd0ff',
+  beam: '#9fe8ff',
 };
 
 export const FONT = 'system-ui, -apple-system, "Segoe UI", sans-serif';

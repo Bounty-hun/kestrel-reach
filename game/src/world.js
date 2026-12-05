@@ -85,10 +85,13 @@ export function createWorld(random) {
     refuelling: false,
     inFlare: false,
     warnedLowFuel: false,
+    toast: null,
+    lastDiscovery: null,
   };
 
-  function addLog(text) {
-    state.log.unshift(text);
+  /** Log lines carry a kind so the renderer can colour-code them: resource, discovery, damage, warning or info. */
+  function addLog(text, kind = 'info') {
+    state.log.unshift({ text, kind });
     if (state.log.length > LOG_LINES) state.log.length = LOG_LINES;
   }
 
@@ -115,8 +118,8 @@ export function createWorld(random) {
     state.planets = PLANETS.map((p) => ({ ...p, scanned: false, scan: 0 }));
     state.asteroids = buildAsteroids();
     state.log = [
-      'Launched from Solace. Chart all 8 worlds.',
-      'Slow down near a planet to scan it.',
+      { text: 'Launched from Solace. Chart all 8 worlds.', kind: 'info' },
+      { text: 'Slow down near a planet to scan it.', kind: 'info' },
     ];
     state.time = 0;
     state.status = 'playing';
@@ -129,6 +132,8 @@ export function createWorld(random) {
     state.refuelling = false;
     state.inFlare = false;
     state.warnedLowFuel = false;
+    state.toast = null;
+    state.lastDiscovery = null;
   }
 
   /**
@@ -189,14 +194,14 @@ export function createWorld(random) {
     state.fuel -= FUEL.passiveDrain * dt;
     if (state.fuel < FUEL.lowWarning && !state.warnedLowFuel) {
       state.warnedLowFuel = true;
-      addLog('Warning: fuel low — refuel at Karga/Solace.');
+      addLog('Warning: fuel low — refuel at Karga/Solace.', 'warning');
       events |= EVENT_WARNING;
     }
     if (state.fuel <= 0) {
       state.fuel = 0;
       state.status = 'lost';
       state.loseReason = 'Out of fuel — the Halcyon drifts, dark, between the worlds.';
-      addLog('Out of fuel. The survey ends here.');
+      addLog('Out of fuel. The survey ends here.', 'damage');
       return events | EVENT_LOSE;
     }
 
@@ -223,13 +228,13 @@ export function createWorld(random) {
           const push = dist > 1 ? 190 / dist : 0;
           ship.vx += dx * push;
           ship.vy += dy * push;
-          addLog(`Hull breach! Asteroid impact −${HULL.asteroidHit} hull.`);
+          addLog(`Hull breach! Asteroid impact −${HULL.asteroidHit} hull.`, 'damage');
           events |= EVENT_DAMAGE;
           if (state.hull <= 0) {
             state.hull = 0;
             state.status = 'lost';
             state.loseReason = 'Hull destroyed by an asteroid strike.';
-            addLog('Hull destroyed. The Halcyon breaks apart.');
+            addLog('Hull destroyed. The Halcyon breaks apart.', 'damage');
             return events | EVENT_LOSE;
           }
           break;
@@ -246,7 +251,7 @@ export function createWorld(random) {
         state.hull = 0;
         state.status = 'lost';
         state.loseReason = 'Lost in the flare of Kestrel Prime.';
-        addLog('Lost in the flare of Kestrel Prime.');
+        addLog('Lost in the flare of Kestrel Prime.', 'damage');
         return events | EVENT_LOSE;
       }
     }
@@ -263,7 +268,7 @@ export function createWorld(random) {
         if (!state.refuelLogged) {
           state.refuelLogged = true;
           events |= EVENT_REFUEL;
-          addLog(nearStation ? 'Docked at Solace — refuelled, hull patched.' : 'Skimming Karga — tanks refuelling.');
+          addLog(nearStation ? 'Docked at Solace — refuelled, hull patched.' : 'Skimming Karga — tanks refuelling.', 'resource');
         }
       }
       if (nearStation && state.hull < HULL.max) state.hull = Math.min(HULL.max, state.hull + 4 * dt);
@@ -295,11 +300,17 @@ export function createWorld(random) {
           const parts = [];
           if (planet.ore) parts.push(`ore +${planet.ore}`);
           if (planet.data) parts.push(`data +${planet.data}`);
-          addLog(`Surveyed ${planet.name} — ${parts.join(' · ')}${planet.name === 'Nyx' ? ' (rare!)' : ''}.`);
+          addLog(`Surveyed ${planet.name} — ${parts.join(' · ')}${planet.name === 'Nyx' ? ' (rare!)' : ''}.`, 'discovery');
+          state.lastDiscovery = { name: planet.name, text: planet.discovery };
+          state.toast = {
+            title: `DISCOVERED — ${planet.name.toUpperCase()}`,
+            sub: planet.discovery,
+            until: state.time + 4.5,
+          };
           events |= EVENT_DISCOVERY;
           if (surveyed() === state.planets.length) {
             state.status = 'won';
-            addLog('Survey complete — the Reach is charted!');
+            addLog('Survey complete — the Reach is charted!', 'discovery');
             return events | EVENT_WIN;
           }
         }

@@ -47,7 +47,11 @@ stages that scene instead of running the loop, so the screenshots in
 - `game/src/world.js` — the simulation: ship, planets, asteroids, fuel, hull, log.
 - `game/src/input.js` — keyboard and mouse.
 - `game/src/audio.js` — synthesised WebAudio sounds.
-- `game/src/render.js` — the 2D canvas renderer.
+- `game/src/render.js` — the 2D canvas renderer: layered deep-space
+  background, procedural worlds with atmosphere, directional light and
+  per-kind terrain, a detailed SS Halcyon with engine trails and nav lights,
+  sensor beams with planet info, a redesigned HUD with segmented meters and
+  a colour-coded discovery log, and discovery toasts.
 - `game/src/shots.js` — the deterministic screenshot scenes and their autopilot.
 - `game/src/main.js` — boot and the game loop.
 - `main.ts` — hands the game in: copies `game/` and `screenshots/` to
